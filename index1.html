@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    h1 { font-size: 26px; }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+    }
+    #message { margin-top: 15px; }
+    #countdown { font-size: 30px; margin-top: 10px; }
+    .heart {
+      position: absolute;
+      color: red;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body><div class="card">
+  <h1>🎂 Happy Birthday 🎂</h1><button onclick="startCountdown()">กดตรงนี้ 💌</button>
+
+  <div id="countdown"></div>  <div id="message"></div>
+</div><audio id="bgmusic" loop>
+  <source src="WANYAi - Gift Of Life Official MV.mp3" type="audio/mpeg">
+</audio><script>
+const text = `สุขสันต์วันเกิดนะที่รัก 18ปีแล้วนะอ้วน ใช้ชีวิตให้ดีมีความสุขกับชีวิตเย๊อๆ 
+อย่าบ่นเค้าเยอะด้วยเค้าชอบมึนชอบทำให้เธอเสียใจอยู่บ่อยๆแต่เค้าก็อยากบอกนะว่า
+เค้าคนนี้รักเธอมากๆเลยนะคะ ตั้งแต่กลับมาอยู่ด้วยกันรอบนี้เค้าก็รักเธอมากขึ้นมากเลย
+อยากขอโทษที่เป็นห่วงเธอเกินไปหวงเธอเกืนไปไท่ค่อยให้อิสระเธอแต่ยังไงเค้าก็หวังดีกับเธอนะ
+เค้าคนนี้รักเธอมากๆเลย ละก็ขอให้เธอสุขภาพร่างกายแข็งแรงไม่เจ็บไม่ป่วย
+ขอให้มีแต่สิ่งดีๆเข้ามา ไม่ว่าเค้าจะแย่ขนาดไหนก็ช่วยอยู่กับเค้าไว้
+มห้เค้าแฮปปี้เบิร์ธเดย์ทุกปีเลยนะ ช่วยอยู่กับเค้าจนสร้างครอบครัวไปด้วยกันเลยนะคะ
+เค้านักอ้วนน้า มีความสุขมากๆคั้บที่รัก ❤️`;
+
+function startCountdown() {
+  let count = 3;
+  let cd = document.getElementById('countdown');
+  cd.innerHTML = count;
+
+  let interval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      cd.innerHTML = count;
+    } else {
+      clearInterval(interval);
+      cd.innerHTML = "❤️";
+      document.getElementById('bgmusic').play();
+      typeText();
+    }
+  }, 1000);
+}
+
+function typeText() {
+  let i = 0;
+  let speed = 100;
+  let msg = document.getElementById('message');
+
+  function typing() {
+    if (i < text.length) {
+      msg.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+
+// หัวใจลอย
+setInterval(() => {
+  let heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 200);
+</script></body>
+</html>
